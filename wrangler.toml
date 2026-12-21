@@ -1,0 +1,6 @@
+name = "alisf98-live-stats"
+main = "worker.js"
+compatibility_date = "2026-12-22"
+
+[vars]
+INSTAGRAM_API_VERSION = "v27.0"
