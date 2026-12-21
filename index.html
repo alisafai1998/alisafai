@@ -49,7 +49,7 @@ footer{padding:35px 0;color:#938da9;display:flex;justify-content:space-between;f
 <div class="live-card"><div class="platform">◎ Instagram</div><strong id="stat-instagram">—</strong><small>Noch nicht verbunden</small></div>
 <div class="live-card"><div class="platform">♪ TikTok</div><strong id="stat-tiktok">1.000+</strong><small>Follower · letzter bekannter Stand</small></div>
 </div>
-<div class="live-total"><div><small>COMMUNITY GESAMT · BEKANNTE AUSGANGSWERTE</small><strong id="stat-total">21.123+</strong><div class="live-status" id="live-status">Live-Verbindung noch nicht eingerichtet · Anzeige aktualisiert sich nach API-Anbindung.</div></div><button class="live-refresh" id="live-refresh" type="button">↻ Aktualisieren</button></div>
+<div class="live-total"><div><small>COMMUNITY GESAMT · LIVE + LETZTE BEKANNTE WERTE</small><strong id="stat-total">21.123+</strong><div class="live-status" id="live-status">Live-Verbindung noch nicht eingerichtet · Anzeige aktualisiert sich nach API-Anbindung.</div></div><button class="live-refresh" id="live-refresh" type="button">↻ Aktualisieren</button></div>
 </section>
 <section id="about"><div class="section-head"><h2>About <span class="gradient">Me</span></h2><p>Technologie verständlich machen, Menschen beraten und digitale Communities aufbauen.</p></div>
 <div class="about-grid"><div class="about-copy"><h3>Hi, ich bin Ali.</h3><p>Ich arbeite bei MediaMarktSaturn im Bereich GSM und beschäftige mich mit Smartphones, Mobilfunk und moderner Consumer Technology. Neben meinem Beruf bin ich als Content Creator aktiv und betreibe die Kanäle MUSICIRANO und alisf98.</p><a class="button" href="https://www.linkedin.com/in/alisafai/" target="_blank" rel="noopener noreferrer">LinkedIn ansehen ↗</a></div><div class="panel"><h3>Was mich ausmacht</h3><p style="color:var(--muted);line-height:1.8">Eine Mischung aus Kundenorientierung, technischem Produktwissen und kreativer Arbeit. Ich mag es, komplexe Dinge einfach zu erklären und Ideen in echte Inhalte zu verwandeln.</p><div class="skills"><div class="skill">Sales & Beratung</div><div class="skill">Smartphones</div><div class="skill">Google Pixel</div><div class="skill">Content Creation</div></div></div></div></section>
@@ -70,27 +70,43 @@ footer{padding:35px 0;color:#938da9;display:flex;justify-content:space-between;f
 
 <script>
 (() => {
+  // Nach dem Deploy des Workers die URL hier eintragen, z. B. https://stats.alisafai.com/api/stats
   const STATS_ENDPOINT = window.ALISF98_STATS_ENDPOINT || "";
   const fields = { youtube_music: "stat-musicirano", youtube_gaming: "stat-alisf98", twitch: "stat-twitch", instagram: "stat-instagram", tiktok: "stat-tiktok" };
   const format = n => new Intl.NumberFormat("de-DE").format(n);
+  const numberOnCard = el => {
+    const digits = el.textContent.replace(/[^0-9]/g, "");
+    return digits ? Number(digits) : 0;
+  };
+  function updateTotal() {
+    const total = Object.values(fields).reduce((sum, id) => sum + numberOnCard(document.getElementById(id)), 0);
+    document.getElementById("stat-total").textContent = format(total);
+  }
   async function refreshStats() {
     const status = document.getElementById("live-status");
-    if (!STATS_ENDPOINT) { status.textContent = "Live-Verbindung noch nicht eingerichtet. Die angezeigten Werte sind letzte bekannte Ausgangswerte."; return; }
+    if (!STATS_ENDPOINT) {
+      status.textContent = "API noch nicht verbunden · bekannte Ausgangswerte werden angezeigt.";
+      updateTotal();
+      return;
+    }
     try {
       const response = await fetch(STATS_ENDPOINT, { cache: "no-store" });
       if (!response.ok) throw new Error("Stats konnten nicht geladen werden");
       const data = await response.json();
-      let total = 0, complete = true;
+      let complete = true;
       for (const [key, id] of Object.entries(fields)) {
-        const value = Number(data[key]), el = document.getElementById(id);
-        if (Number.isFinite(value) && value >= 0) {
-          el.textContent = format(value); total += value;
-          el.nextElementSibling.textContent = key.startsWith("youtube") ? "Abonnenten · automatisch aktualisiert" : "Follower · automatisch aktualisiert";
+        const value = data[key], el = document.getElementById(id);
+        if (typeof value === "number" && Number.isFinite(value) && value >= 0) {
+          el.textContent = format(value);
+          el.nextElementSibling.textContent = key.startsWith("youtube") ? "Abonnenten · Live" : "Follower · Live";
         } else complete = false;
       }
-      document.getElementById("stat-total").textContent = format(total);
-      status.textContent = "Letzte Aktualisierung: " + new Date().toLocaleTimeString("de-DE") + (complete ? " · alle Plattformen" : " · einige Plattformen noch nicht verbunden");
-    } catch (error) { status.textContent = "Live-Daten momentan nicht erreichbar. Letzte bekannte Werte bleiben sichtbar."; }
+      updateTotal();
+      status.textContent = "Zuletzt geprüft: " + new Date().toLocaleTimeString("de-DE") + (complete ? " · alle Plattformen live" : " · Live-Daten teilweise verbunden; übrige Werte sind letzte bekannte Stände");
+    } catch (error) {
+      status.textContent = "Live-API nicht erreichbar · letzte bekannte Werte bleiben sichtbar.";
+      updateTotal();
+    }
   }
   document.getElementById("live-refresh")?.addEventListener("click", refreshStats);
   refreshStats();
