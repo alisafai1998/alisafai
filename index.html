@@ -20,14 +20,14 @@ section{padding:90px 0;border-top:1px solid #ffffff12}.section-head{display:flex
 .timeline{border-left:1px solid #a77bff88;margin-left:10px;padding-left:28px}.item{position:relative;padding:0 0 27px}.item:before{content:"";position:absolute;left:-34px;top:5px;width:10px;height:10px;border-radius:50%;background:#b88aff;box-shadow:0 0 16px #a855f7}.item b{font-size:19px}.item p{color:var(--muted);margin:7px 0;line-height:1.6}
 .contact{padding:42px;border-radius:26px;background:linear-gradient(120deg,#eee7ff,#c9e9ff);color:#171329;display:flex;align-items:center;justify-content:space-between;gap:20px}.contact h2{font-size:clamp(32px,4vw,48px);margin:0 0 8px}.contact p{margin:0;color:#51496a}.contact .button{background:#171329;color:white;border:0}
 footer{padding:35px 0;color:#938da9;display:flex;justify-content:space-between;font-size:13px}
-@media(max-width:850px){.navlinks{display:none}.hero{grid-template-columns:1fr;padding-top:45px}.portrait{height:350px}.stats{grid-template-columns:repeat(2,1fr);gap:10px}.stat{border:0;border-bottom:1px solid var(--line)}.about-grid{grid-template-columns:1fr}.skills{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:560px){.wrap{padding:0 17px}.brand small{display:none}.hero h1{font-size:44px}.hero p{font-size:16px}.portrait{height:300px}.projects{grid-template-columns:1fr}.section-head{display:block}.section-head p{margin-top:12px}.contact{display:block;padding:28px}.contact .button{margin-top:20px}footer{display:block;line-height:2}}
+.live-dashboard{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}.live-card{border:1px solid var(--line);background:var(--glass);backdrop-filter:blur(18px);border-radius:18px;padding:20px;min-width:0}.live-card .platform{display:flex;align-items:center;gap:9px;color:#d9d3ec;font-size:13px}.live-card strong{display:block;font-size:clamp(23px,3vw,34px);letter-spacing:-.04em;margin:15px 0 4px}.live-card small{color:var(--muted)}.live-total{margin-top:16px;padding:24px;border:1px solid #a77bff66;border-radius:20px;background:linear-gradient(110deg,#7041ed33,#36b9ff18);display:flex;align-items:center;justify-content:space-between;gap:20px}.live-total strong{font-size:clamp(32px,5vw,48px);display:block}.live-status{color:#bdb5d4;font-size:12px;margin-top:8px}.live-refresh{border:1px solid var(--line);background:#ffffff0b;color:var(--text);border-radius:12px;padding:10px 14px;cursor:pointer;font:inherit}.live-refresh:hover{border-color:#b78cff}@media(max-width:1000px){.live-dashboard{grid-template-columns:repeat(3,1fr)}}@media(max-width:850px){.navlinks{display:none}.hero{grid-template-columns:1fr;padding-top:45px}.portrait{height:350px}.stats{grid-template-columns:repeat(2,1fr);gap:10px}.stat{border:0;border-bottom:1px solid var(--line)}.about-grid{grid-template-columns:1fr}.skills{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.live-dashboard{grid-template-columns:repeat(2,1fr)}.live-total{align-items:flex-start;flex-direction:column}.wrap{padding:0 17px}.brand small{display:none}.hero h1{font-size:44px}.hero p{font-size:16px}.portrait{height:300px}.projects{grid-template-columns:1fr}.section-head{display:block}.section-head p{margin-top:12px}.contact{display:block;padding:28px}.contact .button{margin-top:20px}footer{display:block;line-height:2}}
 </style>
 </head>
 <body>
 <header><div class="wrap"><nav>
 <a class="brand" href="#home"><span class="mark">AS</span><span>Ali Safai<small>Content Creator & Tech Enthusiast</small></span></a>
-<div class="navlinks"><a href="#home">Home</a><a href="#about">About me</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#contact">Contact</a></div>
+<div class="navlinks"><a href="#home">Home</a><a href="#about">About me</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#live-stats">Live Stats</a><a href="#contact">Contact</a></div>
 <a class="pill" href="#contact">✦ Let's Collaborate</a>
 </nav></div></header>
 <main class="wrap">
@@ -40,6 +40,17 @@ footer{padding:35px 0;color:#938da9;display:flex;justify-content:space-between;f
 <div class="stats">
 <div class="stat"><strong>17.000+</strong><span>YouTube · MUSICIRANO</span></div><div class="stat"><strong>823+</strong><span>YouTube · alisf98</span></div><div class="stat"><strong>2.300+</strong><span>Twitch</span></div><div class="stat"><strong>1.000+</strong><span>TikTok</span></div>
 </div>
+
+<section id="live-stats"><div class="section-head"><h2>Creator <span class="gradient">Live Stats</span></h2><p>Meine Community auf allen Plattformen – übersichtlich an einem Ort. Die Zahlen aktualisieren sich automatisch, sobald die offiziellen Plattform-Verbindungen eingerichtet sind.</p></div>
+<div class="live-dashboard" aria-live="polite">
+<div class="live-card"><div class="platform">▶ YouTube · MUSICIRANO</div><strong id="stat-musicirano">17.000+</strong><small>Abonnenten · letzter bekannter Stand</small></div>
+<div class="live-card"><div class="platform">🎮 YouTube · alisf98</div><strong id="stat-alisf98">823+</strong><small>Abonnenten · letzter bekannter Stand</small></div>
+<div class="live-card"><div class="platform">▣ Twitch</div><strong id="stat-twitch">2.300+</strong><small>Follower · letzter bekannter Stand</small></div>
+<div class="live-card"><div class="platform">◎ Instagram</div><strong id="stat-instagram">—</strong><small>Noch nicht verbunden</small></div>
+<div class="live-card"><div class="platform">♪ TikTok</div><strong id="stat-tiktok">1.000+</strong><small>Follower · letzter bekannter Stand</small></div>
+</div>
+<div class="live-total"><div><small>COMMUNITY GESAMT · BEKANNTE AUSGANGSWERTE</small><strong id="stat-total">21.123+</strong><div class="live-status" id="live-status">Live-Verbindung noch nicht eingerichtet · Anzeige aktualisiert sich nach API-Anbindung.</div></div><button class="live-refresh" id="live-refresh" type="button">↻ Aktualisieren</button></div>
+</section>
 <section id="about"><div class="section-head"><h2>About <span class="gradient">Me</span></h2><p>Technologie verständlich machen, Menschen beraten und digitale Communities aufbauen.</p></div>
 <div class="about-grid"><div class="about-copy"><h3>Hi, ich bin Ali.</h3><p>Ich arbeite bei MediaMarktSaturn im Bereich GSM und beschäftige mich mit Smartphones, Mobilfunk und moderner Consumer Technology. Neben meinem Beruf bin ich als Content Creator aktiv und betreibe die Kanäle MUSICIRANO und alisf98.</p><a class="button" href="https://www.linkedin.com/in/alisafai/" target="_blank" rel="noopener noreferrer">LinkedIn ansehen ↗</a></div><div class="panel"><h3>Was mich ausmacht</h3><p style="color:var(--muted);line-height:1.8">Eine Mischung aus Kundenorientierung, technischem Produktwissen und kreativer Arbeit. Ich mag es, komplexe Dinge einfach zu erklären und Ideen in echte Inhalte zu verwandeln.</p><div class="skills"><div class="skill">Sales & Beratung</div><div class="skill">Smartphones</div><div class="skill">Google Pixel</div><div class="skill">Content Creation</div></div></div></div></section>
 <section id="experience"><div class="section-head"><h2>My <span class="gradient">Experience</span></h2><p>Berufliche Erfahrung und digitale Projekte – klar und übersichtlich.</p></div><div class="timeline">
@@ -56,4 +67,35 @@ footer{padding:35px 0;color:#938da9;display:flex;justify-content:space-between;f
 <section id="contact"><div class="contact"><div><h2>Let's create something.</h2><p>Für Business-Anfragen, Kooperationen oder einfach zum Vernetzen.</p></div><a class="button" href="mailto:alisafai@hotmail.com">E-Mail schreiben ↗</a></div></section>
 <footer><span>© 2026 Ali Safai</span><span>alisafai.com · Tech / Sales / Creator</span></footer>
 </main>
+
+<script>
+(() => {
+  const STATS_ENDPOINT = window.ALISF98_STATS_ENDPOINT || "";
+  const fields = { youtube_music: "stat-musicirano", youtube_gaming: "stat-alisf98", twitch: "stat-twitch", instagram: "stat-instagram", tiktok: "stat-tiktok" };
+  const format = n => new Intl.NumberFormat("de-DE").format(n);
+  async function refreshStats() {
+    const status = document.getElementById("live-status");
+    if (!STATS_ENDPOINT) { status.textContent = "Live-Verbindung noch nicht eingerichtet. Die angezeigten Werte sind letzte bekannte Ausgangswerte."; return; }
+    try {
+      const response = await fetch(STATS_ENDPOINT, { cache: "no-store" });
+      if (!response.ok) throw new Error("Stats konnten nicht geladen werden");
+      const data = await response.json();
+      let total = 0, complete = true;
+      for (const [key, id] of Object.entries(fields)) {
+        const value = Number(data[key]), el = document.getElementById(id);
+        if (Number.isFinite(value) && value >= 0) {
+          el.textContent = format(value); total += value;
+          el.nextElementSibling.textContent = key.startsWith("youtube") ? "Abonnenten · automatisch aktualisiert" : "Follower · automatisch aktualisiert";
+        } else complete = false;
+      }
+      document.getElementById("stat-total").textContent = format(total);
+      status.textContent = "Letzte Aktualisierung: " + new Date().toLocaleTimeString("de-DE") + (complete ? " · alle Plattformen" : " · einige Plattformen noch nicht verbunden");
+    } catch (error) { status.textContent = "Live-Daten momentan nicht erreichbar. Letzte bekannte Werte bleiben sichtbar."; }
+  }
+  document.getElementById("live-refresh")?.addEventListener("click", refreshStats);
+  refreshStats();
+  if (STATS_ENDPOINT) window.setInterval(refreshStats, 60000);
+})();
+</script>
+
 </body></html>
